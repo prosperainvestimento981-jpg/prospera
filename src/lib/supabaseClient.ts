@@ -1,5 +1,4 @@
 import { createClient } from '@supabase/supabase-js';
-import type { Database } from '@/types/database';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -11,4 +10,8 @@ if (!url || !anonKey) {
   );
 }
 
-export const supabase = createClient<Database>(url ?? '', anonKey ?? '');
+// Observação: o tipo `Database` (src/types/database.ts) descreve o schema para uso manual
+// (services/db/*) com casts explícitos. Não é passado como genérico aqui porque o
+// supabase-js exige o shape completo (Relationships etc.) para inferir tipos de insert/update
+// automaticamente — preferimos tipagem explícita e simples nos serviços a replicar esse shape.
+export const supabase = createClient(url ?? '', anonKey ?? '');

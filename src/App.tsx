@@ -4,6 +4,14 @@ import { RequireAuth } from '@/modules/auth/RequireAuth';
 import { LoginPage } from '@/modules/auth/LoginPage';
 import { SignupPage } from '@/modules/auth/SignupPage';
 import { DashboardPage } from '@/modules/dashboard/DashboardPage';
+import { Layout } from '@/components/layout/Layout';
+import { AccountsPage } from '@/modules/accounts/AccountsPage';
+import { TransactionsPage } from '@/modules/transactions/TransactionsPage';
+import { CardsPage } from '@/modules/cards/CardsPage';
+import { GoalsPage } from '@/modules/goals/GoalsPage';
+import { DebtsPage } from '@/modules/debts/DebtsPage';
+import { InvestmentsPage } from '@/modules/investments/InvestmentsPage';
+import { SimulatorsPage } from '@/modules/simulators/SimulatorsPage';
 
 export default function App() {
   return (
@@ -13,13 +21,21 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/cadastro" element={<SignupPage />} />
           <Route
-            path="/"
             element={
               <RequireAuth>
-                <DashboardPage />
+                <Layout />
               </RequireAuth>
             }
-          />
+          >
+            <Route path="/" element={<DashboardPage />} />
+            <Route path="/lancamentos" element={<TransactionsPage />} />
+            <Route path="/contas" element={<AccountsPage />} />
+            <Route path="/cartoes" element={<CardsPage />} />
+            <Route path="/metas" element={<GoalsPage />} />
+            <Route path="/dividas" element={<DebtsPage />} />
+            <Route path="/investimentos" element={<InvestmentsPage />} />
+            <Route path="/simuladores" element={<SimulatorsPage />} />
+          </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

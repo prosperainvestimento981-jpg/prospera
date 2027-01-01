@@ -4,8 +4,18 @@ Sistema de gestão financeira pessoal e construção de patrimônio. React + Typ
 
 ## Status
 
-**Fase 1 concluída**: arquitetura, autenticação (Supabase Auth), banco de dados completo com RLS, e a casca do dashboard.
-As fases seguintes (receitas/despesas, contas/cartões, inteligência financeira, investimentos, simuladores, Open Finance) estão descritas em `docs/ARQUITETURA.md`.
+**Fases 1 a 6 concluídas, prontas para uso real:**
+
+- Arquitetura, autenticação (Supabase Auth) e banco de dados completo com RLS.
+- Lançamentos de receitas e despesas, com categorias, parcelamento e importação de extrato via CSV.
+- Contas, cartões, metas financeiras e dívidas.
+- Dashboard com patrimônio líquido, saldo disponível, capacidade de investimento, alertas e diagnósticos (Próspera AI) — tudo calculado localmente a partir dos seus dados reais, sem IA paga.
+- Investimentos: cadastro de ativos, movimentações de compra/venda e cotações informadas manualmente, com carteira consolidada.
+- Simuladores de juros compostos, aporte necessário e renda passiva.
+- Fase 7 (Open Finance): preparado apenas como importação manual de CSV — sem integração bancária real, conforme a restrição de não depender de serviços pagos ou credenciais bancárias.
+- Fase 8: suíte de testes automatizados dos módulos de cálculo (20 testes) e build de produção validados.
+
+Ver `docs/ARQUITETURA.md` para o detalhamento de cada fase.
 
 ## Stack
 
