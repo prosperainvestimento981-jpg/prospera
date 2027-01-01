@@ -28,7 +28,21 @@ Ver `docs/ARQUITETURA.md` para o detalhamento de cada fase.
 - Vitest para testes dos módulos de cálculo
 - React Router
 
-## Como rodar
+## Link público e instalação no celular (PWA)
+
+O app publica automaticamente no **GitHub Pages** a cada push na branch `main`, via GitHub Actions (`.github/workflows/deploy.yml`), 100% gratuito.
+
+**Passo único e manual** (só na primeira vez): no repositório do GitHub, vá em **Settings → Pages → Build and deployment → Source**, selecione **"GitHub Actions"** e salve. Depois disso, todo push já publica sozinho.
+
+URL do app, depois de publicado: **https://prosperainvestimento981-jpg.github.io/prospera/**
+
+Para instalar no celular como um app (PWA):
+- **Android/Chrome**: abra o link, toque no menu (⋮) → "Adicionar à tela inicial" / "Instalar app".
+- **iPhone/Safari**: abra o link, toque no ícone de compartilhar → "Adicionar à Tela de Início".
+
+O app funciona como instalável (ícone próprio, tela cheia, sem barra do navegador) graças ao manifest PWA (`vite-plugin-pwa`), gerado sem nenhum serviço pago.
+
+## Como rodar localmente
 
 ```bash
 npm install
