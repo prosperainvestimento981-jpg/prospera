@@ -47,7 +47,7 @@ Isso significa que, mesmo com a chave anon exposta no front-end (comportamento e
 | Vercel Free (futuro deploy) | 100 GB de banda/mês, builds limitados | Suficiente para uso pessoal/pequeno grupo. |
 | GitHub Free | Repositórios privados ilimitados, Actions com minutos limitados/mês | Sem custo para este projeto. |
 
-**Nenhum serviço pago é dependência obrigatória.** Cotações de ativos (ação/FII) são informadas manualmente pelo usuário (`investment_price_snapshots`) — nenhuma API paga de cotações foi integrada. A "inteligência financeira" (seção 9) roda por regras locais (sem custo); uma IA externa só entraria como complemento opcional, nunca como requisito.
+**Nenhum serviço pago é dependência obrigatória.** Cotações de ativos (ação/FII) podem ser informadas manualmente (`investment_price_snapshots`) ou atualizadas por um botão que consulta a API pública gratuita `brapi.dev` — se essa API falhar ou estiver fora do ar, a entrada manual continua funcionando normalmente, então nunca é uma dependência obrigatória. A "inteligência financeira" (seção 9) roda por regras locais (sem custo); uma IA externa só entraria como complemento opcional, nunca como requisito. Exportação de relatórios (PDF/Excel) é gerada no navegador com bibliotecas open source (`jspdf`, `xlsx`), sem enviar dados a servidores externos. Notificações ficam restritas a alertas dentro do próprio app, por decisão do usuário (push/e-mail exigiriam contas em serviços externos com limites gratuitos).
 
 ## 5. Plano de fases (do briefing original)
 

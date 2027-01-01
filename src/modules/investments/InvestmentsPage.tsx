@@ -16,6 +16,7 @@ import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { formatCurrencyBRL } from '@/calculations/format';
 import { posicaoAtivo, valorCarteira } from '@/calculations/financas';
+import { buscarCotacaoGratuita } from '@/services/quotes';
 
 const tiposAtivo: { value: InvestmentType; label: string }[] = [
   { value: 'acao', label: 'Ação' },
@@ -44,6 +45,8 @@ export function InvestmentsPage() {
   const [quantidade, setQuantidade] = useState('');
   const [precoUnitario, setPrecoUnitario] = useState('');
   const [dataMovimento, setDataMovimento] = useState(() => new Date().toISOString().slice(0, 10));
+  const [atualizandoCotacao, setAtualizandoCotacao] = useState<string | null>(null);
+  const [avisoCotacao, setAvisoCotacao] = useState<string | null>(null);
 
   async function carregar() {
     setLoading(true);
@@ -90,6 +93,25 @@ export function InvestmentsPage() {
     setQuantidade('');
     setPrecoUnitario('');
     await carregar();
+  }
+
+  async function handleAtualizarCotacao(ativo: InvestmentAsset) {
+    if (!user || !ativo.ticker) {
+      setAvisoCotacao('Esse ativo não tem ticker cadastrado — atualize a cotação manualmente registrando uma movimentação.');
+      return;
+    }
+    setAtualizandoCotacao(ativo.id);
+    setAvisoCotacao(null);
+    const resultado = await buscarCotacaoGratuita(ativo.ticker);
+    if (resultado) {
+      await upsertSnapshot(user.id, { ativo_id: ativo.id, preco: resultado.preco, data: resultado.data });
+      await carregar();
+    } else {
+      setAvisoCotacao(
+        `Não foi possível buscar a cotação de "${ativo.ticker}" agora (API gratuita indisponível ou sem internet). Você pode informar o preço manualmente registrando uma movimentação.`
+      );
+    }
+    setAtualizandoCotacao(null);
   }
 
   return (
@@ -175,6 +197,7 @@ export function InvestmentsPage() {
 
         <div className="space-y-3">
           <h2 className="text-base font-semibold">Ativos</h2>
+          {avisoCotacao && <p className="text-xs text-amber-700">{avisoCotacao}</p>}
           {loading ? (
             <p className="text-sm text-gray-500">Carregando…</p>
           ) : ativos.length === 0 ? (
@@ -192,15 +215,24 @@ export function InvestmentsPage() {
                     </p>
                     <p className="text-xs text-gray-500">Quantidade atual: {posicao.quantidade}</p>
                   </div>
-                  <Button
-                    variant="ghost"
-                    onClick={async () => {
-                      await deleteAsset(ativo.id);
-                      await carregar();
-                    }}
-                  >
-                    Excluir
-                  </Button>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="secondary"
+                      disabled={atualizandoCotacao === ativo.id}
+                      onClick={() => handleAtualizarCotacao(ativo)}
+                    >
+                      {atualizandoCotacao === ativo.id ? 'Buscando…' : 'Atualizar cotação'}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={async () => {
+                        await deleteAsset(ativo.id);
+                        await carregar();
+                      }}
+                    >
+                      Excluir
+                    </Button>
+                  </div>
                 </Card>
               );
             })

@@ -11,6 +11,7 @@ const links = [
   { to: '/dividas', label: 'Dívidas' },
   { to: '/investimentos', label: 'Investimentos' },
   { to: '/simuladores', label: 'Simuladores' },
+  { to: '/relatorios', label: 'Relatórios' },
 ];
 
 export function Layout() {

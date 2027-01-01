@@ -12,6 +12,7 @@ import { GoalsPage } from '@/modules/goals/GoalsPage';
 import { DebtsPage } from '@/modules/debts/DebtsPage';
 import { InvestmentsPage } from '@/modules/investments/InvestmentsPage';
 import { SimulatorsPage } from '@/modules/simulators/SimulatorsPage';
+import { ReportsPage } from '@/modules/reports/ReportsPage';
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="/dividas" element={<DebtsPage />} />
             <Route path="/investimentos" element={<InvestmentsPage />} />
             <Route path="/simuladores" element={<SimulatorsPage />} />
+            <Route path="/relatorios" element={<ReportsPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

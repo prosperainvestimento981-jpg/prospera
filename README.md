@@ -13,7 +13,10 @@ Sistema de gestão financeira pessoal e construção de patrimônio. React + Typ
 - Investimentos: cadastro de ativos, movimentações de compra/venda e cotações informadas manualmente, com carteira consolidada.
 - Simuladores de juros compostos, aporte necessário e renda passiva.
 - Fase 7 (Open Finance): preparado apenas como importação manual de CSV — sem integração bancária real, conforme a restrição de não depender de serviços pagos ou credenciais bancárias.
-- Fase 8: suíte de testes automatizados dos módulos de cálculo (20 testes) e build de produção validados.
+- Fase 8: suíte de testes automatizados dos módulos de cálculo (24 testes) e build de produção validados.
+- **Relatórios**: exportação de PDF e Excel (mensal/trimestral/anual), gerados inteiramente no navegador — sem nenhum serviço pago.
+- **Cotação automática (opcional)**: botão "Atualizar cotação" busca o preço via API pública gratuita ([brapi.dev](https://brapi.dev)); se falhar, continua disponível a entrada manual (nunca é uma dependência obrigatória).
+- **Notificações**: por decisão do usuário, ficam apenas dentro do app (sem push/e-mail, que exigiriam contas em serviços externos).
 
 Ver `docs/ARQUITETURA.md` para o detalhamento de cada fase.
 
