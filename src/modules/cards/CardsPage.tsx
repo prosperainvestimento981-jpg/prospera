@@ -5,6 +5,7 @@ import type { Card as CardType } from '@/types/database';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { HelpTooltip } from '@/components/ui/HelpTooltip';
 import { formatCurrencyBRL } from '@/calculations/format';
 
 export function CardsPage() {
@@ -50,7 +51,16 @@ export function CardsPage() {
   return (
     <div className="grid gap-6 lg:grid-cols-3">
       <Card className="lg:col-span-1">
-        <h2 className="mb-3 text-base font-semibold">Novo cartão</h2>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-base font-semibold">Novo cartão</h2>
+          <HelpTooltip titulo="Cartões">
+            <p>Cadastre seus cartões de crédito com o limite total.</p>
+            <p>
+              Ao lançar uma compra parcelada em "Lançamentos" e escolher esse cartão, o app acompanha o quanto do
+              limite já está comprometido e avisa quando estiver perto de estourar.
+            </p>
+          </HelpTooltip>
+        </div>
         <form onSubmit={handleSubmit} className="space-y-3">
           <Input placeholder="Nome (ex.: Nubank Ultravioleta)" value={nome} onChange={(e) => setNome(e.target.value)} required />
           <Input type="number" step="0.01" placeholder="Limite" value={limite} onChange={(e) => setLimite(e.target.value)} required />

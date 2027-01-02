@@ -6,6 +6,7 @@ import { intervaloDoPeriodo, montarLinhasRelatorio, resumirRelatorio, type Perio
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
+import { HelpTooltip } from '@/components/ui/HelpTooltip';
 import { formatCurrencyBRL } from '@/calculations/format';
 
 const periodos: { value: PeriodoRelatorio; label: string }[] = [
@@ -57,7 +58,16 @@ export function ReportsPage() {
   return (
     <div className="max-w-xl space-y-6">
       <Card>
-        <h2 className="mb-3 text-base font-semibold">Relatórios</h2>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-base font-semibold">Relatórios</h2>
+          <HelpTooltip titulo="Relatórios">
+            <p>Escolha o período (mensal, trimestral ou anual) e veja o resumo de receitas e despesas.</p>
+            <p>
+              Os botões de exportar geram um arquivo <strong>PDF</strong> ou <strong>Excel</strong> direto no seu
+              celular/computador — tudo local, sem nenhum serviço pago envolvido.
+            </p>
+          </HelpTooltip>
+        </div>
         <div className="space-y-3">
           <div>
             <label className="mb-1 block text-xs text-gray-500">Período</label>

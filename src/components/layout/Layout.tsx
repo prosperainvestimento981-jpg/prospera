@@ -4,15 +4,15 @@ import { Button } from '@/components/ui/Button';
 import { useTheme } from '@/lib/theme';
 
 const links = [
-  { to: '/', label: 'Dashboard', end: true },
-  { to: '/lancamentos', label: 'Lançamentos' },
-  { to: '/contas', label: 'Contas' },
-  { to: '/cartoes', label: 'Cartões' },
-  { to: '/metas', label: 'Metas' },
-  { to: '/dividas', label: 'Dívidas' },
-  { to: '/investimentos', label: 'Investimentos' },
-  { to: '/simuladores', label: 'Simuladores' },
-  { to: '/relatorios', label: 'Relatórios' },
+  { to: '/', label: 'Início', icon: '🏠', end: true },
+  { to: '/lancamentos', label: 'Lançamentos', icon: '🧾' },
+  { to: '/contas', label: 'Contas', icon: '🏦' },
+  { to: '/cartoes', label: 'Cartões', icon: '💳' },
+  { to: '/metas', label: 'Metas', icon: '🎯' },
+  { to: '/dividas', label: 'Dívidas', icon: '⚠️' },
+  { to: '/investimentos', label: 'Investimentos', icon: '📈' },
+  { to: '/simuladores', label: 'Simuladores', icon: '🧮' },
+  { to: '/relatorios', label: 'Relatórios', icon: '📄' },
 ];
 
 export function Layout() {
@@ -20,10 +20,12 @@ export function Layout() {
   const { tema, alternarTema } = useTheme();
 
   return (
-    <div className="min-h-screen">
-      <header className="border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+      <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/90 backdrop-blur dark:border-gray-800 dark:bg-gray-900/90">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <span className="text-lg font-semibold text-prospera-700 dark:text-prospera-400">Próspera</span>
+          <span className="flex items-center gap-2 text-lg font-semibold text-prospera-700 dark:text-prospera-400">
+            <span aria-hidden>🌱</span> Próspera
+          </span>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -39,20 +41,21 @@ export function Layout() {
             </Button>
           </div>
         </div>
-        <nav className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 pb-2">
+        <nav className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-2 pb-2 sm:px-4">
           {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end={link.end}
               className={({ isActive }) =>
-                `whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                `flex shrink-0 flex-col items-center gap-0.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-colors sm:flex-row sm:gap-1.5 sm:text-sm ${
                   isActive
                     ? 'bg-prospera-100 text-prospera-700 dark:bg-prospera-900/40 dark:text-prospera-300'
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800'
                 }`
               }
             >
+              <span aria-hidden>{link.icon}</span>
               {link.label}
             </NavLink>
           ))}

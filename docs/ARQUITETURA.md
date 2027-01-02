@@ -6,7 +6,8 @@
 - **Back-end**: Supabase (Postgres gerenciado + Auth + API REST/Realtime automática via PostgREST). Sem servidor próprio na Fase 1-6; Edge Functions entram só se for necessário algo server-side (ex.: webhook de Open Finance na Fase 7).
 - **Separação de camadas** (conforme pedido no briefing):
   - `components/ui` — componentes visuais puros, sem regra de negócio.
-  - `modules/<dominio>` — cada módulo (auth, dashboard, e futuramente lançamentos, cartões, investimentos, planejamento) com suas páginas e componentes específicos.
+  - `modules/<dominio>` — cada módulo (auth, dashboard, lançamentos, contas, cartões, metas, dívidas, investimentos, simuladores, relatórios) com sua `<Dominio>Page.tsx` (só orquestra: carrega dados, chama serviços) e uma subpasta `components/` com os pedaços de UI (formulário, lista, painel). **Regra**: se uma página passar de ~120-150 linhas, quebre-a — um arquivo não deve crescer "em vertical" a ponto de dificultar achar um trecho com erro. Exemplos já seguindo o padrão: `modules/transactions/components/{TransactionForm,TransactionList}.tsx`, `modules/investments/components/{AssetForm,MovementForm,AssetList}.tsx`, `modules/dashboard/components/{IndicadoresGrid,AlertasPanel,InsightsPanel}.tsx`.
+  - `components/ui/HelpTooltip.tsx` — botão "?" reutilizável que abre um balão com instruções simples; cada página usa com seu próprio texto de ajuda.
   - `calculations/` — funções financeiras puras (juros compostos, renda passiva, indicadores), sem dependência de UI ou banco, 100% testáveis. **Nenhum cálculo financeiro relevante vive dentro de componente visual.**
   - `services/db/` — camada de acesso ao Supabase (queries), isolada da UI. Os componentes chamam serviços, nunca o cliente Supabase diretamente (exceção feita por ora ao dashboard da Fase 1, que será migrado para um serviço na Fase 2 junto com o módulo de lançamentos).
   - `types/` — tipos que espelham o schema do banco.
@@ -21,7 +22,7 @@ Tabelas (schema completo já aplicado — `supabase/migrations/001_schema_core.s
 - `cards` — cartões de crédito, opcionalmente vinculados a uma conta (`conta_vinculada_id`).
 - `card_invoices` — faturas por cartão/mês (evita contar compra + fatura em duplicidade).
 - `categories` — categorias de receita/despesa; `user_id null` = categoria padrão do sistema (visível a todos, só o usuário edita as próprias). Suporta hierarquia via `categoria_pai_id`.
-- `transactions` — tabela única para receitas e despesas (`tipo`), com suporte a recorrência (`grupo_recorrencia_id`) e parcelamento (`grupo_parcelamento_id`, `parcela_atual`/`parcela_total`).
+- `transactions` — tabela única para receitas e despesas (`tipo`), com suporte a recorrência (`grupo_recorrencia_id`) e parcelamento (`grupo_parcelamento_id`, `parcela_atual`/`parcela_total`). Ao criar um lançamento recorrente (diário/semanal/mensal/anual), `services/db/transactions.ts` pré-gera um horizonte fixo de ocorrências futuras (12 meses para mensal, 5 anos para anual, etc. — não há agendador em segundo plano gratuito, então o usuário cadastra de novo quando estiver acabando). Recorrência mensal aceita um modo "N-ésimo dia útil do mês" (ex.: salário que cai sempre no 5º dia útil) via `calculations/diasUteis.ts`, em vez de um dia fixo do calendário. Parcelamento e recorrência são mutuamente exclusivos por lançamento.
 - `transfers` — transferências entre contas do próprio usuário; **não** contam como receita/despesa (separado de `transactions` de propósito, conforme item 6 do briefing).
 - `debts` — dívidas (quitação, juros, parcelas).
 - `goals` — metas financeiras (reserva de emergência, aquisição de bens, independência financeira etc.).

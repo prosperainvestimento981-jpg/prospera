@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
+import { HelpTooltip } from '@/components/ui/HelpTooltip';
 import { formatCurrencyBRL } from '@/calculations/format';
 
 const tipos: { value: AccountType; label: string }[] = [
@@ -64,7 +65,13 @@ export function AccountsPage() {
   return (
     <div className="grid gap-6 lg:grid-cols-3">
       <Card className="lg:col-span-1">
-        <h2 className="mb-3 text-base font-semibold">Nova conta</h2>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-base font-semibold">Nova conta</h2>
+          <HelpTooltip titulo="Contas">
+            <p>Contas são os "lugares" onde seu dinheiro fica: conta corrente, poupança, carteira, etc.</p>
+            <p>Cadastre o saldo atual de cada uma — o app usa isso para calcular seu saldo disponível e patrimônio.</p>
+          </HelpTooltip>
+        </div>
         <form onSubmit={handleSubmit} className="space-y-3">
           <Input placeholder="Nome (ex.: Nubank, Carteira)" value={nome} onChange={(e) => setNome(e.target.value)} required />
           <Select value={tipo} onChange={(e) => setTipo(e.target.value as AccountType)}>

@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
+import { HelpTooltip } from '@/components/ui/HelpTooltip';
 import { formatCurrencyBRL } from '@/calculations/format';
 
 const tipos: { value: GoalType; label: string }[] = [
@@ -69,7 +70,16 @@ export function GoalsPage() {
   return (
     <div className="grid gap-6 lg:grid-cols-3">
       <Card className="lg:col-span-1">
-        <h2 className="mb-3 text-base font-semibold">Nova meta</h2>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-base font-semibold">Nova meta</h2>
+          <HelpTooltip titulo="Metas">
+            <p>
+              Defina um objetivo (reserva de emergência, viagem, compra) com valor e, se quiser, um prazo. Informe
+              quanto você já tem guardado e vá atualizando com o tempo.
+            </p>
+            <p>O app te avisa no Dashboard se uma meta com prazo estiver atrasada.</p>
+          </HelpTooltip>
+        </div>
         <form onSubmit={handleSubmit} className="space-y-3">
           <Input placeholder="Nome da meta" value={nome} onChange={(e) => setNome(e.target.value)} required />
           <Select value={tipo} onChange={(e) => setTipo(e.target.value as GoalType)}>

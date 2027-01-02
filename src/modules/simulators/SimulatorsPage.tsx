@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
+import { HelpTooltip } from '@/components/ui/HelpTooltip';
 import { formatCurrencyBRL } from '@/calculations/format';
 import { aporteMensalParaAtingirAlvo, capitalParaRendaPassiva, simularJurosCompostos } from '@/calculations/jurosCompostos';
 
@@ -58,7 +59,23 @@ export function SimulatorsPage() {
   return (
     <div className="space-y-6">
       <Card>
-        <h2 className="mb-3 text-base font-semibold">Simulador de juros compostos</h2>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-base font-semibold">Simulador de juros compostos</h2>
+          <HelpTooltip titulo="Simuladores">
+            <p>Três calculadoras independentes, sem ligação com seus lançamentos reais — só para planejar:</p>
+            <p>
+              <strong>Juros compostos:</strong> quanto seu dinheiro cresce com um aporte mensal fixo.
+            </p>
+            <p>
+              <strong>Aporte para atingir um alvo:</strong> quanto investir por mês para chegar num valor, em X
+              meses.
+            </p>
+            <p>
+              <strong>Renda passiva:</strong> quanto capital acumular para viver de uma renda mensal sem consumir o
+              principal.
+            </p>
+          </HelpTooltip>
+        </div>
         <div className="grid gap-3 sm:grid-cols-4">
           <Field label="Capital inicial" value={capitalInicial} onChange={setCapitalInicial} />
           <Field label="Aporte mensal" value={aporteMensal} onChange={setAporteMensal} />
